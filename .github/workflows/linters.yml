@@ -1,14 +1,6 @@
 name: Linters
 
-on:
-  pull_request:
-    paths-ignore:
-      - 'docs/**'
-  push:
-    branches:
-      - main
-    paths-ignore:
-      - 'docs/**'
+on: push
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -20,7 +12,7 @@ permissions:
 jobs:
   flake8:
     name: flake8
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -37,7 +29,7 @@ jobs:
           run: flake8
 
   isort:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -54,7 +46,7 @@ jobs:
           run: isort --check --diff django tests scripts
 
   black:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v5
